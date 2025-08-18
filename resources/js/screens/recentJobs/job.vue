@@ -132,7 +132,7 @@
             loadJob(id) {
                 this.ready = false;
 
-                this.$http.get(Horizon.basePath + '/api/jobs/recent/' + id)
+                this.$http.get('/jobs/recent/' + id)
                     .then(response => {
                         this.job = response.data;
 

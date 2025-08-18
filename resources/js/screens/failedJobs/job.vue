@@ -44,7 +44,7 @@
             loadFailedJob(id) {
                 this.ready = false;
 
-                this.$http.get(Horizon.basePath + '/api/jobs/failed/' + id)
+                this.$http.get('/jobs/failed/' + id)
                     .then(response => {
                         this.job = response.data;
 
@@ -57,7 +57,7 @@
              * Reload the job retries.
              */
             reloadRetries() {
-                this.$http.get(Horizon.basePath + '/api/jobs/failed/' + this.$route.params.jobId)
+                this.$http.get('/jobs/failed/' + this.$route.params.jobId)
                     .then(response => {
                         this.job.retried_by = response.data.retried_by;
 
@@ -75,7 +75,7 @@
 
                 this.retrying = true;
 
-                this.$http.post(Horizon.basePath + '/api/jobs/retry/' + id)
+                this.$http.post('/jobs/retry/' + id)
                     .then(() => {
                         setTimeout(() => {
                             this.reloadRetries();

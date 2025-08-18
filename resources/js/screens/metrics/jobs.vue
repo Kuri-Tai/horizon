@@ -29,7 +29,7 @@
             loadJobs() {
                 this.ready = false;
 
-                this.$http.get('/api/metrics/jobs')
+                this.$http.get('/metrics/jobs')
                     .then(response => {
                         this.jobs = response.data;
 

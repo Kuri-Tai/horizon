@@ -21,6 +21,8 @@ if (token) {
     axios.defaults.headers.common['X-CSRF-TOKEN'] = token.content;
 }
 
+axios.defaults.baseURL = window.Horizon.proxy_path + '/api';
+
 Vue.use(VueRouter);
 
 Vue.prototype.$http = axios.create();
