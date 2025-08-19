@@ -21,21 +21,25 @@ if (token) {
     axios.defaults.headers.common['X-CSRF-TOKEN'] = token.content;
 }
 
-axios.defaults.baseURL = window.Horizon.proxy_path + '/api';
-
 Vue.use(VueRouter);
 
-Vue.prototype.$http = axios.create();
-
 let proxyPath = window.Horizon.proxy_path;
-window.Horizon.basePath = proxyPath + '/' + window.Horizon.path;
+const trim = s => (s||'').replace(/^\/+|\/+$/g,'');
+const proxy = trim(window.Horizon.proxy_path);
+const path = trim(window.Horizon.path);
+window.Horizon.basePath = [proxy,path].filter(Boolean).join('/');
 
-let routerBasePath = window.Horizon.basePath + '/';
+let routerBasePath = window.Horizon.basePath ? window.Horizon.basePath + '/' : '';
+const axiosBase = window.Horizon.basePath ? '/' + window.Horizon.basePath + '/api' : '/api';
 
 if (window.Horizon.path === '' || window.Horizon.path === '/') {
     routerBasePath = proxyPath + '/';
     window.Horizon.basePath = proxyPath;
 }
+
+axios.defaults.baseURL = axiosBase;
+
+Vue.prototype.$http = axios.create();
 
 const router = new VueRouter({
     routes: Routes,

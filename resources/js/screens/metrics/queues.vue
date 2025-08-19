@@ -29,7 +29,7 @@
             loadQueues() {
                 this.ready = false;
 
-                this.$http.get('/metrics/queues')
+                this.$http.get('metrics/queues')
                     .then(response => {
                         this.queues = response.data;
 

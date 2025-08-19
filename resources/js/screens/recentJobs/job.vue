@@ -132,7 +132,7 @@
             loadJob(id) {
                 this.ready = false;
 
-                this.$http.get('/jobs/recent/' + id)
+                this.$http.get('jobs/recent/' + id)
                     .then(response => {
                         this.job = response.data;
 

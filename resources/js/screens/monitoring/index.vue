@@ -34,7 +34,7 @@
             loadTags() {
                 this.ready = false;
 
-                this.$http.get('/monitoring')
+                this.$http.get('monitoring')
                     .then(response => {
                         this.tags = response.data;
 
@@ -64,7 +64,7 @@
                     return;
                 }
 
-                this.$http.post('/monitoring', {'tag': this.newTag})
+                this.$http.post('monitoring', {'tag': this.newTag})
                     .then(response => {
                         $('#addTagModal').modal('hide');
 
