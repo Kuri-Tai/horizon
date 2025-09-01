@@ -54,7 +54,7 @@
                     this.ready = false;
                 }
 
-                this.$http.get(Horizon.basePath + '/api/batches?before_id=' + beforeId)
+                this.$http.get('batches?before_id=' + beforeId)
                     .then(response => {
                         if (!this.$root.autoLoadsNewEntries && refreshing && !response.data.batches.length) {
                             return;

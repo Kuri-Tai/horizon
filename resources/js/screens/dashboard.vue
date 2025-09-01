@@ -63,7 +63,7 @@
              * Load the general stats.
              */
             loadStats() {
-                return this.$http.get(Horizon.basePath + '/api/stats')
+                return this.$http.get('stats')
                     .then(response => {
                         this.stats = response.data;
 
@@ -79,7 +79,7 @@
              * Load the workers stats.
              */
             loadWorkers() {
-                return this.$http.get(Horizon.basePath + '/api/masters')
+                return this.$http.get('masters')
                     .then(response => {
                         this.workers = response.data;
                     });
@@ -90,7 +90,7 @@
              * Load the workload stats.
              */
             loadWorkload() {
-                return this.$http.get(Horizon.basePath + '/api/workload')
+                return this.$http.get('workload')
                     .then(response => {
                         this.workload = response.data;
                     });

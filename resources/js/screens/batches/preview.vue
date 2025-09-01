@@ -41,7 +41,7 @@
                     this.ready = false;
                 }
 
-                this.$http.get(Horizon.basePath + '/api/batches/' + this.$route.params.batchId)
+                this.$http.get('batches/' + this.$route.params.batchId)
                     .then(response => {
                         this.batch = response.data.batch;
                         this.failedJobs = response.data.failedJobs;
@@ -61,7 +61,7 @@
 
                 this.retrying = true;
 
-                this.$http.post(Horizon.basePath + '/api/batches/retry/' + id)
+                this.$http.post('batches/retry/' + id)
                     .then(() => {
                         setTimeout(() => {
                             this.loadBatch(false);

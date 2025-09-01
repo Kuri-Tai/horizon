@@ -30,6 +30,9 @@ return [
 
     'path' => env('HORIZON_PATH', 'horizon'),
 
+    // ref: PR #1538
+    'proxy_path' => '',
+
     /*
     |--------------------------------------------------------------------------
     | Horizon Redis Connection
